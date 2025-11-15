@@ -667,8 +667,8 @@ Business::IBAN::Database - Simple database for checking IBANs
 
 =head1 DESCRIPTION
 
-This module was generated from the F<swift_iban_registry_0.txt> document supplied by
-SWIFT version 93 February 2023 (also F<swift_iban_registry_v93.pdf>).
+This module was generated from the F<swift_iban_registry_v99.txt> document supplied
+by SWIFT version 99 December 2024 (also F<swift_iban_registry_v99.pdf>).
 
 All functions are exported by default.
 
