@@ -2,7 +2,7 @@ package Business::IBAN::Database;
 use warnings;
 use strict;
 
-our $VERSION = 0.095; # Release of the document
+our $VERSION = 0.099; # Release of the document
 
 use Business::IBAN::Util qw/numify_iban mod97/;
 use Hash::Util 'lock_hash';
@@ -154,9 +154,9 @@ my %iban_db = (
   'EE' => {
     'country' => 'Estonia',
     'iban_length' => '20',
-    'iban_structure' => 'EE[0-9]{2}[0-9]{2}[0-9]{2}[0-9]{11}[0-9]{1}',
+    'iban_structure' => 'EE[0-9]{2}[0-9]{2}[0-9]{14}',
     'is_sepa' => 1,
-    'pattern' => 'EE2!n2!n2!n11!n1!n'
+    'pattern' => 'EE2!n2!n14!n'
   },
   'EG' => {
     'country' => 'Egypt',
@@ -242,6 +242,13 @@ my %iban_db = (
     'is_sepa' => 0,
     'pattern' => 'GT2!n4!c20!c'
   },
+  'HN' => {
+    'country' => 'Honduras',
+    'iban_length' => '28',
+    'iban_structure' => 'HN[0-9]{2}[A-Z]{4}[0-9]{20}',
+    'is_sepa' => 0,
+    'pattern' => 'HN2!n4!a20!n'
+  },
   'HR' => {
     'country' => 'Croatia',
     'iban_length' => '21',
@@ -281,7 +288,7 @@ my %iban_db = (
     'country' => 'Iceland',
     'iban_length' => '26',
     'iban_structure' => 'IS[0-9]{2}[0-9]{4}[0-9]{2}[0-9]{6}[0-9]{10}',
-    'is_sepa' => 0,
+    'is_sepa' => 1,
     'pattern' => 'IS2!n4!n2!n6!n10!n'
   },
   'IT' => {
@@ -438,6 +445,13 @@ my %iban_db = (
     'is_sepa' => 1,
     'pattern' => 'NO2!n4!n6!n1!n'
   },
+  'OM' => {
+    'country' => 'Oman',
+    'iban_length' => '23',
+    'iban_structure' => 'OM[0-9]{2}[0-9]{3}[A-Za-z0-9]{16}',
+    'is_sepa' => 0,
+    'pattern' => 'OM2!n3!n16!c'
+  },
   'PK' => {
     'country' => 'Pakistan',
     'iban_length' => '24',
@@ -553,9 +567,9 @@ my %iban_db = (
   'ST' => {
     'country' => 'Sao Tome and Principe',
     'iban_length' => '25',
-    'iban_structure' => 'ST[0-9]{2}[0-9]{4}[0-9]{4}[0-9]{11}[0-9]{2}',
+    'iban_structure' => 'ST[0-9]{2}[0-9]{8}[0-9]{11}[0-9]{2}',
     'is_sepa' => 0,
-    'pattern' => 'ST2!n4!n4!n11!n2!n'
+    'pattern' => 'ST2!n8!n11!n2!n'
   },
   'SV' => {
     'country' => 'El Salvador',
@@ -605,6 +619,20 @@ my %iban_db = (
     'iban_structure' => 'VG[0-9]{2}[A-Z]{4}[0-9]{16}',
     'is_sepa' => 0,
     'pattern' => 'VG2!n4!a16!n'
+  },
+  'XK' => {
+    'country' => 'Kosovo',
+    'iban_length' => '20',
+    'iban_structure' => 'XK[0-9]{2}[0-9]{4}[0-9]{10}[0-9]{2}',
+    'is_sepa' => 0,
+    'pattern' => 'XK2!n4!n10!n2!n'
+  },
+  'YE' => {
+    'country' => 'Yemen',
+    'iban_length' => '30',
+    'iban_structure' => 'YE[0-9]{2}[A-Z]{4}[0-9]{4}[A-Za-z0-9]{18}',
+    'is_sepa' => 0,
+    'pattern' => 'YE2!n4!a4!n18!c'
   }
 );
 
