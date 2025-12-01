@@ -38,7 +38,8 @@ my $header = <$fh>;
 while (my $line = <$fh>) {
     chomp($line);
     my ($item, @data) = split(/\t/, $line);
-    next unless grep { $item eq $_ } keys %swift_fields;
+    next unless defined $item && grep { $item eq $_ } keys %swift_fields;
+    s/^"(.*)"$/$1/ for @data;
     $db{ $swift_fields{ $item } } = \@data;
 };
 close($fh);

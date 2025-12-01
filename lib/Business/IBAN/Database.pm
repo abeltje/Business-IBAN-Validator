@@ -2,7 +2,7 @@ package Business::IBAN::Database;
 use warnings;
 use strict;
 
-our $VERSION = 0.099; # Release of the document
+our $VERSION = 0.100; # Release of the document
 
 use Business::IBAN::Util qw/numify_iban mod97/;
 use Hash::Util 'lock_hash';
@@ -89,7 +89,7 @@ my %iban_db = (
     'pattern' => 'BR2!n8!n5!n10!n1!a1!c'
   },
   'BY' => {
-    'country' => 'Republic of Belarus',
+    'country' => 'Belarus',
     'iban_length' => '28',
     'iban_structure' => 'BY[0-9]{2}[A-Za-z0-9]{4}[0-9]{4}[A-Za-z0-9]{16}',
     'is_sepa' => 0,
@@ -180,7 +180,7 @@ my %iban_db = (
     'pattern' => 'FI2!n3!n11!n'
   },
   'FK' => {
-    'country' => 'Falkland Islands',
+    'country' => 'Falkland Islands (Malvinas)',
     'iban_length' => '18',
     'iban_structure' => 'FK[0-9]{2}[A-Z]{2}[0-9]{12}',
     'is_sepa' => 0,
@@ -376,7 +376,7 @@ my %iban_db = (
     'pattern' => 'MC2!n5!n5!n11!c2!n'
   },
   'MD' => {
-    'country' => 'Moldova',
+    'country' => 'Moldova, Republic of',
     'iban_length' => '24',
     'iban_structure' => 'MD[0-9]{2}[A-Za-z0-9]{2}[A-Za-z0-9]{18}',
     'is_sepa' => 0,
@@ -390,7 +390,7 @@ my %iban_db = (
     'pattern' => 'ME2!n3!n13!n2!n'
   },
   'MK' => {
-    'country' => 'Macedonia',
+    'country' => 'North Macedonia',
     'iban_length' => '19',
     'iban_structure' => 'MK[0-9]{2}[0-9]{3}[A-Za-z0-9]{10}[0-9]{2}',
     'is_sepa' => 0,
@@ -467,7 +467,7 @@ my %iban_db = (
     'pattern' => 'PL2!n8!n16!n'
   },
   'PS' => {
-    'country' => '"Palestine, State of"',
+    'country' => 'Palestine, State of',
     'iban_length' => '29',
     'iban_structure' => 'PS[0-9]{2}[A-Z]{4}[A-Za-z0-9]{21}',
     'is_sepa' => 0,
@@ -502,7 +502,7 @@ my %iban_db = (
     'pattern' => 'RS2!n3!n13!n2!n'
   },
   'RU' => {
-    'country' => 'Russia',
+    'country' => 'Russian Federation',
     'iban_length' => '33',
     'iban_structure' => 'RU[0-9]{2}[0-9]{9}[0-9]{5}[A-Za-z0-9]{15}',
     'is_sepa' => 0,
@@ -567,9 +567,9 @@ my %iban_db = (
   'ST' => {
     'country' => 'Sao Tome and Principe',
     'iban_length' => '25',
-    'iban_structure' => 'ST[0-9]{2}[0-9]{8}[0-9]{11}[0-9]{2}',
+    'iban_structure' => 'ST[0-9]{2}[0-9]{4}[0-9]{4}[0-9]{11}[0-9]{2}',
     'is_sepa' => 0,
-    'pattern' => 'ST2!n8!n11!n2!n'
+    'pattern' => 'ST2!n4!n4!n11!n2!n'
   },
   'SV' => {
     'country' => 'El Salvador',
@@ -593,7 +593,7 @@ my %iban_db = (
     'pattern' => 'TN2!n2!n3!n13!n2!n'
   },
   'TR' => {
-    'country' => 'Turkey',
+    'country' => 'Turkiye',
     'iban_length' => '26',
     'iban_structure' => 'TR[0-9]{2}[0-9]{5}[0-9]{1}[A-Za-z0-9]{16}',
     'is_sepa' => 0,
@@ -607,14 +607,14 @@ my %iban_db = (
     'pattern' => 'UA2!n6!n19!c'
   },
   'VA' => {
-    'country' => 'Vatican City State',
+    'country' => 'Holy See',
     'iban_length' => '22',
     'iban_structure' => 'VA[0-9]{2}[0-9]{3}[0-9]{15}',
     'is_sepa' => 1,
     'pattern' => 'VA2!n3!n15!n'
   },
   'VG' => {
-    'country' => 'Virgin Islands',
+    'country' => 'Virgin Islands (British)',
     'iban_length' => '24',
     'iban_structure' => 'VG[0-9]{2}[A-Z]{4}[0-9]{16}',
     'is_sepa' => 0,
@@ -667,8 +667,8 @@ Business::IBAN::Database - Simple database for checking IBANs
 
 =head1 DESCRIPTION
 
-This module was generated from the F<swift_iban_registry_v99.txt> document supplied
-by SWIFT version 99 December 2024 (also F<swift_iban_registry_v99.pdf>).
+This module was generated from the F<swift_iban_registry_v100.txt> document supplied
+by SWIFT version 100 October 2025 (also F<swift_iban_registry_v100.pdf>).
 
 All functions are exported by default.
 
