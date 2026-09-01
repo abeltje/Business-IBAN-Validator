@@ -44,7 +44,7 @@ sub validate {
     if ($to_check !~ $iban_info->{iban_structure}) {
         die(
             sprintf(
-                "'%s' does not match the pattern '%s'for %s.\n",
+                "'%s' does not match the pattern '%s' for %s.\n",
                 $iban,
                 $iban_info->{pattern},
                 $iban_info->{country}
@@ -52,8 +52,13 @@ sub validate {
         );
     }
 
-    if ( mod97(numify_iban($to_check)) != 1) {
-        die "'$iban' does not comply with the 97-check.\n";
+    if (mod97(numify_iban($to_check)) != 1) {
+        my $fixed_iban = "?";
+        for(my $i = 0; $i < 100; $i++) {
+            $fixed_iban = $to_check =~ s/^..\K../sprintf"%02d",$i/er;
+            last if mod97(numify_iban($fixed_iban)) == 1;
+        }
+        die "'$iban' does not comply with the 97-check (" . $fixed_iban . ")\n";
     }
 
     return 1;

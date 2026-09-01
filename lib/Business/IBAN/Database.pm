@@ -2,7 +2,7 @@ package Business::IBAN::Database;
 use warnings;
 use strict;
 
-our $VERSION = 0.101; # Release of the document
+our $VERSION = 0.102; # Release of the document
 
 use Business::IBAN::Util qw/numify_iban mod97/;
 use Hash::Util 'lock_hash';
@@ -667,8 +667,8 @@ Business::IBAN::Database - Simple database for checking IBANs
 
 =head1 DESCRIPTION
 
-This module was generated from the F<iban_registry_v101.txt> document supplied
-by SWIFT version 101 December 2025 (also F<iban_registry_v101.pdf>).
+This module was generated from the F<iban_registry_v102.txt> document supplied
+by SWIFT version 102 June 2026 (also F<iban_registry_v102.pdf>).
 
 All functions are exported by default.
 
