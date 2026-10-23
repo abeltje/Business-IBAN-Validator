@@ -1,4 +1,6 @@
-#! /usr/bin/env perl -w
+#! /usr/bin/env perl
+use warnings;
+use strict;
 use v5.14.0;
 use lib 'lib/', '../lib/';
 use Data::Dumper; ($Data::Dumper::Indent, $Data::Dumper::Sortkeys) = (1, 1);
@@ -36,13 +38,14 @@ my $header = <$fh>;
 while (my $line = <$fh>) {
     chomp($line);
     my ($item, @data) = split(/\t/, $line);
-    next unless grep { $item eq $_ } keys %swift_fields;
+    next unless defined $item && grep { $item eq $_ } keys %swift_fields;
+    s/^"(.*)"$/$1/ for @data;
     $db{ $swift_fields{ $item } } = \@data;
 };
 close($fh);
 
 my %iban_db;
-for (my $i = 0; $i < $#{ $db{iso3166} }; $i++) {
+for (my $i = 0; $i <= $#{ $db{iso3166} }; $i++) {
     $iban_db{ $db{iso3166}->[$i] } = { };
     for my $field (values %swift_fields) {
         next if $field eq 'iso3166';
